@@ -1,3 +1,31 @@
-const toggle=document.querySelector('.menu-toggle');const links=document.querySelector('.nav-links');if(toggle){toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',open)});document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false')}))}const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));document.getElementById('year').textContent=new Date().getFullYear();const sections=[...document.querySelectorAll('main section[id]')];const nav=[...document.querySelectorAll('.nav-links a')];window.addEventListener('scroll',()=>{let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-160)current=s.id});nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))},{passive:true});
-// Private project screenshot gallery
-const galleryModal=document.getElementById('souqleaderGallery');const galleryImage=document.getElementById('galleryImage');const galleryCount=document.getElementById('galleryCount');const galleryThumbs=[...document.querySelectorAll('.gallery-thumb')];const galleryImages=[{src:'assets/images/souqleader-report.png',alt:'SouqLeader Sales Performance Report'},{src:'assets/images/souqleader-properties.png',alt:'SouqLeader Properties management'},{src:'assets/images/souqleader-tasks.png',alt:'SouqLeader Tasks management'}];let galleryIndex=0;function showGalleryImage(index){galleryIndex=(index+galleryImages.length)%galleryImages.length;galleryImage.src=galleryImages[galleryIndex].src;galleryImage.alt=galleryImages[galleryIndex].alt;galleryCount.textContent=`${galleryIndex+1} / ${galleryImages.length}`;galleryThumbs.forEach((thumb,i)=>thumb.classList.toggle('active',i===galleryIndex))}function openGallery(){galleryModal.classList.add('open');galleryModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';showGalleryImage(galleryIndex)}function closeGallery(){galleryModal.classList.remove('open');galleryModal.setAttribute('aria-hidden','true');document.body.style.overflow=''}document.querySelectorAll('[data-gallery="souqleader"]').forEach(btn=>btn.addEventListener('click',openGallery));document.querySelectorAll('[data-close-gallery]').forEach(el=>el.addEventListener('click',closeGallery));document.querySelector('.gallery-arrow.prev').addEventListener('click',()=>showGalleryImage(galleryIndex-1));document.querySelector('.gallery-arrow.next').addEventListener('click',()=>showGalleryImage(galleryIndex+1));galleryThumbs.forEach((thumb,i)=>thumb.addEventListener('click',()=>showGalleryImage(i)));document.addEventListener('keydown',e=>{if(!galleryModal.classList.contains('open'))return;if(e.key==='Escape')closeGallery();if(e.key==='ArrowLeft')showGalleryImage(galleryIndex-1);if(e.key==='ArrowRight')showGalleryImage(galleryIndex+1)});
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#nav');
+const setMenu = (open) => {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+};
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+
+document.querySelectorAll('.viewer').forEach((viewer) => {
+  const image = viewer.querySelector('.screen img');
+  viewer.querySelectorAll('.tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      viewer.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-pressed', t === tab));
+      image.src = tab.dataset.src;
+      image.alt = tab.dataset.alt;
+    });
+  });
+});
+
+const zoom = document.querySelector('.zoom');
+const zoomImage = zoom.querySelector('img');
+document.querySelectorAll('.screen, .phone').forEach((button) => {
+  button.addEventListener('click', () => {
+    const image = button.querySelector('img');
+    zoomImage.src = image.src;
+    zoomImage.alt = image.alt;
+    zoom.showModal();
+  });
+});
+zoom.addEventListener('click', (e) => { if (e.target !== zoomImage) zoom.close(); });

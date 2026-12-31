@@ -1,10 +1,11 @@
-MOHAMED NABIL FAROUK — PORTFOLIO
+MOHAMED NABIL FAROUK - PORTFOLIO
 
-Version 2 includes a private-project screenshot gallery for SouqLeader. The CRM is presented with screenshots instead of exposing an authenticated client URL.
+Static site: no build step. Open index.html, or upload the folder to any host.
 
-Included SouqLeader screens:
-- Sales Performance Report
-- Properties management
-- Tasks management
+index.html              page content
+assets/css, assets/js   styles and screenshot viewer
+assets/images           screenshots (WebP), grouped by project
+cv/                     CV as PDF (used by the Download CV button) and editable Word file
 
-Before deployment: replace hello@example.com in index.html with your real email.
+The Souq Leader and Smart HR screenshots show fictional data, not customer data.
+After editing the Word CV, save it again as PDF under the same name.
